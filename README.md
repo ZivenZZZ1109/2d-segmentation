@@ -31,6 +31,24 @@ was selected afterward. Each image was excluded from its checkpoint's training
 fold but used for validation checkpoint selection, **not independent testing**.
 The generated-shape training demo below is separate; field-model weights are not bundled.
 
+## Copy-Paste With Aligned Labels
+
+![Synthetic donor, target, composite, and updated class mask](examples/copy_paste/preview.png)
+
+The orange object is transferred onto the target; the hole stays background and
+the existing green object keeps its label. The [example](examples/copy_paste/demo.py)
+uses generated shapes and a supplied placement, not a learned or survey-specific
+donor-selection policy. Only pixels inside the instance mask change.
+
+After installing the base package, run:
+
+```bash
+python examples/copy_paste/demo.py --output-dir runs/copy-paste
+```
+
+Outputs include the composite RGB image, a single-channel class-index PNG, the
+four-panel preview, and a JSON count of successful pastes and pasted pixels.
+
 ## Included
 
 | Component | Implementation |
