@@ -33,21 +33,25 @@ The generated-shape training demo below is separate; field-model weights are not
 
 ## Copy-Paste With Aligned Labels
 
-![Synthetic donor, target, composite, and updated class mask](examples/copy_paste/preview.png)
+![Field donor with outlined coral, original target, synthetic composite, and updated annotation overlay](examples/copy_paste/field_preview.png)
 
-The orange object is transferred onto the target; the hole stays background and
-the existing green object keeps its label. The [example](examples/copy_paste/demo.py)
-uses generated shapes and a supplied placement, not a learned or survey-specific
-donor-selection policy. Only pixels inside the instance mask change.
+The first two panels are field photographs: the outline in `sample_01` marks
+the coral patch, and `sample_02` is the original target. The third is an
+**artificial composite**, not an observation or a model prediction. The fourth
+shows the updated annotation: 5,161 transferred coral pixels in red, with the
+target's existing seagrass in green. Only pixels inside the pasted shape change.
 
-After installing the base package, run:
+To reproduce the figure from the [two bundled examples](examples/field_samples/README.md)
+after installing the base package:
 
 ```bash
-python examples/copy_paste/demo.py --output-dir runs/copy-paste
+python examples/copy_paste/field_demo.py --output-dir runs/field-copy-paste
 ```
 
-Outputs include the composite RGB image, a single-channel class-index PNG, the
-four-panel preview, and a JSON count of successful pastes and pasted pixels.
+The script uses a fixed patch and placement and exports the composite, the pasted
+pixel mask, and the updated RGB annotation view. For a fully synthetic example
+with class-index labels, see the [shape demo](examples/copy_paste/demo.py) and its
+[preview](examples/copy_paste/preview.png).
 
 ## Included
 
